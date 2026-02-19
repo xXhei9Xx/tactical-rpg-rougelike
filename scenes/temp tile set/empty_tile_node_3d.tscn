@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dlv46u5wcsy4h"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ckmfw"]
+
+[node name="EmptyTileNode3D" type="Node3D"]
+
+[node name="FloorMeshInstance" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("BoxMesh_ckmfw")

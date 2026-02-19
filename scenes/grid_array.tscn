@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bgmkm3ums72p4"]
+
+[ext_resource type="Script" uid="uid://0p5a1d1jtq0d" path="res://scripts/grid_array.gd" id="1_7rcor"]
+
+[node name="GridArrayNode3D" type="Node3D"]
+script = ExtResource("1_7rcor")
+grid_lines = true
+grid_text = true
+grid_length = 10
+grid_width = 10

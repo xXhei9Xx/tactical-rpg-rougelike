@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dws3bxyvog0im"]
+
+[ext_resource type="Script" uid="uid://bt2lnjhurw5xe" path="res://scripts/camera_movement_node_3d.gd" id="1_45u3v"]
+
+[node name="CameraMovementNode3D" type="Node3D"]
+script = ExtResource("1_45u3v")
+camera_height = 3.0
+camera_shift = -2.0
+camera_speed = 1.0
+
+[node name="Camera3D" type="Camera3D" parent="."]

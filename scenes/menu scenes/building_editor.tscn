@@ -1,0 +1,110 @@
+[gd_scene load_steps=10 format=3 uid="uid://mxomehnw8k0o"]
+
+[ext_resource type="Script" uid="uid://cmlpoqcde67na" path="res://scripts/building_editor.gd" id="1_7fdx4"]
+[ext_resource type="PackedScene" uid="uid://bgmkm3ums72p4" path="res://scenes/grid_array.tscn" id="1_mh6xw"]
+[ext_resource type="PackedScene" uid="uid://dws3bxyvog0im" path="res://scenes/camera_movement_node_3d.tscn" id="4_35wyn"]
+[ext_resource type="Texture2D" uid="uid://dbky2ftl4sawo" path="res://assets/temp building editor icons/diagonal_wall_tile.png" id="4_p2mv6"]
+[ext_resource type="Texture2D" uid="uid://dy2o0ax52lkm4" path="res://assets/temp building editor icons/corner_wall_tile.png" id="5_27nk8"]
+[ext_resource type="Texture2D" uid="uid://k4nlnfltm3ft" path="res://assets/temp building editor icons/double_wall_tile.png" id="6_alvqv"]
+[ext_resource type="Texture2D" uid="uid://bpoeuyfy0i2d" path="res://assets/temp building editor icons/empty_tile.png" id="7_0xpn2"]
+[ext_resource type="Texture2D" uid="uid://dyq4iasorw2yw" path="res://assets/temp building editor icons/single_wall_tile.png" id="8_jun7b"]
+[ext_resource type="Texture2D" uid="uid://0sx7xm7iejmm" path="res://assets/temp building editor icons/triple_wall_tile.png" id="9_3wlgt"]
+
+[node name="BuildingEditorNode" type="Node3D"]
+script = ExtResource("1_7fdx4")
+
+[node name="GridArrayNode" parent="." instance=ExtResource("1_mh6xw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.555992, 114.77128, 56.26566)
+grid_lines = true
+grid_text = true
+grid_cell_length = 1.0
+grid_cell_width = 1.0
+
+[node name="CameraMovementNode3D" parent="." instance=ExtResource("4_35wyn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1)
+visible = false
+
+[node name="TileSelectionPanelContainer" type="PanelContainer" parent="CameraMovementNode3D"]
+layout_direction = 2
+anchors_preset = -1
+anchor_left = 5.3370004
+anchor_top = 4.386
+anchor_right = 5.3370004
+anchor_bottom = 4.386
+offset_left = -5178.2246
+offset_top = -2826.1282
+offset_right = -5020.2246
+offset_bottom = -2576.1282
+
+[node name="TileSelectionScrollContainer" type="ScrollContainer" parent="CameraMovementNode3D/TileSelectionPanelContainer"]
+layout_mode = 2
+
+[node name="TileSelectionVBoxContainer" type="VBoxContainer" parent="CameraMovementNode3D/TileSelectionPanelContainer/TileSelectionScrollContainer"]
+layout_direction = 2
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="EmptyTileButton" type="Button" parent="CameraMovementNode3D/TileSelectionPanelContainer/TileSelectionScrollContainer/TileSelectionVBoxContainer"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Empty Tile"
+icon = ExtResource("7_0xpn2")
+alignment = 2
+expand_icon = true
+
+[node name="SingleWallTileButton" type="Button" parent="CameraMovementNode3D/TileSelectionPanelContainer/TileSelectionScrollContainer/TileSelectionVBoxContainer"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Single Wall Tile"
+icon = ExtResource("8_jun7b")
+alignment = 2
+expand_icon = true
+
+[node name="DiagonalWallTileButton" type="Button" parent="CameraMovementNode3D/TileSelectionPanelContainer/TileSelectionScrollContainer/TileSelectionVBoxContainer"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Diagonal Wall Tile"
+icon = ExtResource("4_p2mv6")
+alignment = 2
+expand_icon = true
+
+[node name="DoubleWallTileButton" type="Button" parent="CameraMovementNode3D/TileSelectionPanelContainer/TileSelectionScrollContainer/TileSelectionVBoxContainer"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Double Wall Tile"
+icon = ExtResource("6_alvqv")
+alignment = 2
+expand_icon = true
+
+[node name="CornerWallTileButton" type="Button" parent="CameraMovementNode3D/TileSelectionPanelContainer/TileSelectionScrollContainer/TileSelectionVBoxContainer"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Corner Wall Tile"
+icon = ExtResource("5_27nk8")
+alignment = 2
+expand_icon = true
+
+[node name="TripleWallTileButton" type="Button" parent="CameraMovementNode3D/TileSelectionPanelContainer/TileSelectionScrollContainer/TileSelectionVBoxContainer"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Triple Wall Tile"
+icon = ExtResource("9_3wlgt")
+alignment = 2
+expand_icon = true
+
+[node name="Button" type="Button" parent="CameraMovementNode3D"]
+offset_left = 1016.0
+offset_top = 290.0
+offset_right = 1095.0
+offset_bottom = 340.0
+theme_override_font_sizes/font_size = 12
+text = "Remove Tile"
+
+[connection signal="grid_initialized" from="GridArrayNode" to="." method="_on_grid_array_initialized"]

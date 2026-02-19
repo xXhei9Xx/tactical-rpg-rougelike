@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://bfcwowh7tv4d4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ckmfw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j538o"]
+albedo_color = Color(0.529067, 0.52906656, 0.52906656, 1)
+
+[node name="DiagonalWallTileNode3D" type="Node3D"]
+
+[node name="FloorMeshInstance" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("BoxMesh_ckmfw")
+
+[node name="WallMeshInstance" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0606601, 0, 0.07071068, 0, 1, 0, -1.0606601, 0, 0.07071068, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_ckmfw")
+surface_material_override/0 = SubResource("StandardMaterial3D_j538o")
